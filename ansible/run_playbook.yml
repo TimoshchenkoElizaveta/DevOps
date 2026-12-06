@@ -1,0 +1,15 @@
+---
+- name: Управление приложениями через Docker Compose
+  hosts: localhost
+  tasks:
+    - name: Запуск контейнеров (тег up)
+      community.docker.docker_compose_v2:
+        project_src: ../
+        state: present
+      tags: up
+
+    - name: Остановка контейнеров (тег deploy - просто для примера подготовки)
+      community.docker.docker_compose_v2:
+        project_src: ../
+        state: absent
+      tags: deploy
